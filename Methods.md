@@ -4,3 +4,25 @@ Let *Q* denote the set of all questions on the exam, and let |*Q*| denote the to
 *S*(*x*,*y*) = (Σ<sub>*q*∈*Q*</sub> *p*(*q*,*x*,*y*)) / |*Q*|
 
 The ESS has a minimum of 0, which implies no identical incorrect responses, and a maximum that approaches 1, which implies identical and unique incorrect responses on all exam questions.
+
+# Similarity Significance Detection
+The ESS motivates a simple systematic approach for detecting exam similarity: compute the ESS across all pairs of students, sort pairs of students in descending order of ESS, and select pairs of students with statistically significantly large scores to investigate further as suspected cases of potential collaboration. However, a critical question arises: how does one determine an ESS threshold above which scores will be deemed as "significantly large"?
+
+In a hypothetical course with infinite students, assuming that the vast majority of the possible pairs of students did *not* collaborate on an exam, we would expect the distribution of ESSs computed across all pairs of students in the class to fit closely to the null distribution, with pairs of students who *did* collaborate appearing as outliers with larger ESSs than one would expect. As the number of students decreases, the fit would worsen, especially at the ends of the distribution due to reduced sampling. When Kernel Density Estimates (KDEs) of the distributions of Exam Similarity Scores for a given exam are plotted in log-scale, as expected, the ends of the distribution are noisy, but there is a consistent close-to-linear stretch for central values of the ESS distribution. The Probability Density Function (PDF) of an Exponential distribution with rate parameter *λ* and location parameter *μ* is the following:
+
+*f<sub>X</sub>*(*x*) = *λe*<sup>-*λ*(*x*-*μ*)</sup>
+
+Therefore, the log of the PDF of an Exponential distribution with rate parameter *λ* and location parameter *μ* is the following:
+
+log(*f<sub>X</sub>*(*x*)) = log(*λe*<sup>-*λ*(*x*-*μ*)</sup>) = log(*λ*) - *λ*(*x*-*μ*)
+
+Thus, given a line *y* = *mx* + *b* regressed from the log of the KDE (log-KDE) of samples from an unknown Exponential distribution, the parameters of the Exponential can be estimated as follows:
+
+*λ* = -*m* and *μ* = (log(*λ*)-*b*)/*m*
+
+This motivates a simple approach for computing theoretical *p*-values for ESS values computed from all pairs of students:
+
+1. Compute the KDE of the distribution of ESSs
+2. Regress a line from the near-linear segment of the log-KDE
+3. Estimate the Exponential parameters from the line
+4. Compute *p*-values from the Exponential distribution
