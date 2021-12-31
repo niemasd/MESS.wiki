@@ -26,3 +26,5 @@ This motivates a simple approach for computing theoretical *p*-values for ESS va
 2. Regress a line from the near-linear segment of the log-KDE
 3. Estimate the Exponential parameters from the line
 4. Compute *p*-values from the Exponential distribution
+
+The statistical test is one-sided: specifically, the *p*-value associated with a given ESS *x* is the probability of observing an ESS greater than or equal to *x* purely by chance. Therefore, the *p*-value for a given ESS *x* is simply the area under the Cumulative Distribution Function (CDF) of Exponential(*λ*,*μ*) for the range *X* > *x*.
