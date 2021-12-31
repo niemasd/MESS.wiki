@@ -28,3 +28,6 @@ This motivates a simple approach for computing theoretical *p*-values for ESS va
 4. Compute *p*-values from the Exponential distribution
 
 The statistical test is one-sided: specifically, the *p*-value associated with a given ESS *x* is the probability of observing an ESS greater than or equal to *x* purely by chance. Therefore, the *p*-value for a given ESS *x* is simply the area under the Cumulative Distribution Function (CDF) of Exponential(*λ*,*μ*) for the range *X* > *x*.
+
+# Multiple Hypothesis Test Correction
+When we compute a *p*-value for every possible pair of students and check each *p*-value for statistical significance, we are performing multiple simultaneous hypothesis tests. To control the False Discovery Rate (FDR), we can perform a correction (e.g. [Bonferroni](https://mathworld.wolfram.com/BonferroniCorrection.html) or [Benjamini-Hochberg](https://www.statisticshowto.com/benjamini-hochberg-procedure/)) to compute an FDR-controlled adjusted *p*-value, also known as a *q*-value. The resulting *q*-values can be compared against a statistical significance threshold, e.g. *q* ≤ 0.05, to provide an automated similarity detection algorithm.
