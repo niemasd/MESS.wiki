@@ -1,0 +1,5 @@
+Let *Q* denote the set of all questions on the exam, and let |*Q*| denote the total number of questions on the exam. Let *w*(*q*) denote the number of students who submitted an incorrect response for a given question *q* ∈ *Q*. For a given pair of students *x* and *y* who submitted the *same* incorrect response for a given question *q* ∈ *Q*, let *d*(*q*,*x*,*y*) denote the number of students who submitted a *different* incorrect response for *q* ∈ *Q*. Let *p*(*q*,*x*,*y*) = *d*(*q*,*x*,*y*) / *w*(*q*) if students *x* and *y* submitted the same incorrect response for question *q* ∈ *Q*, otherwise *p*(*q*,*x*,*y*) = 0 (e.g. if *x* or *y* submitted correct responses, or if *x* and *y* submitted different incorrect responses). We define the Exam Similarity Score (ESS) between students *x* and *y* as follows:
+
+*S*(*x*,*y*) = (Σ<sub>*q*∈*Q*</sub> *p*(*q*,*x*,*y*)) / |*Q*|
+
+The ESS has a minimum of 0, which implies no identical incorrect responses, and a maximum that approaches 1, which implies identical and unique incorrect responses on all exam questions.
