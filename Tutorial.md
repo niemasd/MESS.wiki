@@ -46,3 +46,16 @@ MESS.py -i example_input.tsv -ot output_2.tsv -op output_2.pdf -rm 0.025 -rM 0.1
 As can be seen, the best-fit Exponential distribution's PDF now aligns much more nicely with the near-linear segment of the empirical similarity score distribution's KDE:
 
 <img src="./Tutorial/3_mess_better_fit.png" width="75%">
+
+You may need to keep iterating on this step until you are satisfied with the fit. Note that the regression ***only*** impacts the *p*-values (and thus corrected *q*-values): it does ***not*** impact the similarity scores themselves whatsoever.
+
+# Step 3: Optional Adjustments
+Once you have found an appropriate range for the Exponential distribution regression, there are some optional adjustments you may want to perform.
+
+## Method of Multiple Hypothesis Test Correction
+By default, to compute corrected *q*-values from *p*-values, MESS will use the [Benjamini-Hochberg Procedure](https://www.statisticshowto.com/benjamini-hochberg-procedure/). You can adjust this selection via `-c/--correction`:
+
+* **`benjamini_hochberg`:** [Benjamini-Hochberg Procedure](https://www.statisticshowto.com/benjamini-hochberg-procedure/) (default)
+* **`bonferroni`:** [Bonferroni Correction](https://mathworld.wolfram.com/BonferroniCorrection.html)
+* **`none`:** No Correction (*q*-values are equal to *p*-values)
+  * This should only be used if you will be ignoring *q*-values entirely
