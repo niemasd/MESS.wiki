@@ -19,4 +19,12 @@ We will provide helper scripts to convert from the export formats supported by p
 We will try to add a conversion script accordingly. If you have written your *own* conversion script and would like to contribute, please feel free to share it with us via Pull Request or GitHub Issue (whichever is easiest for you).
 
 # Step 1: Run MESS with Default Settings
-To get an initial idea of how the MESS distribution looks, first run MESS on your dataset using the default settings.
+To get an initial idea of how the MESS distribution looks, first run MESS on your dataset using the default settings. For example, using the provided [`example_input.tsv`](../blob/main/example/example_input.tsv) (assuming [`MESS.py`](../blob/main/MESS.py) is in your `PATH`):
+
+```bash
+MESS.py -i example_input.tsv -ot output.tsv -op output.pdf
+```
+
+The output PDF should look something like the following:
+
+TODO
