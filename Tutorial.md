@@ -19,7 +19,7 @@ We will provide helper scripts to convert from the export formats supported by p
 We will try to add a conversion script accordingly. If you have written your *own* conversion script and would like to contribute, please feel free to share it with us via Pull Request or GitHub Issue (whichever is easiest for you).
 
 # Step 1: Run MESS with Default Settings
-To get an initial idea of how the similarity score distribution looks, first run MESS on your dataset using the default settings. For example, using the provided [`example_input.tsv`](../blob/main/example/example_input.tsv) (assuming [`MESS.py`](../blob/main/MESS.py) is in your `PATH`):
+To get an initial idea of how the similarity score distribution looks, first run MESS on your dataset using the default settings, specifying the input TSV file (`-i/--input`), the output TSV file (`-ot/--output_tsv`), and the output PDF file (`-op/--output_pdf`). For example, using the provided [`example_input.tsv`](../blob/main/example/example_input.tsv) (assuming [`MESS.py`](../blob/main/MESS.py) is in your `PATH`):
 
 ```bash
 MESS.py -i example_input.tsv -ot output.tsv -op output.pdf
@@ -36,3 +36,13 @@ The output PDF should look something like the following:
 In its default settings, MESS fits the Exponential distribution PDF on the entirety of the similarity score KDE. However, as can be seen in the example above, outliers skew the best-fit Exponential distribution PDF, whereas we want to fit this theoretical distribution on a close-to-linear segment of the empirical similarity score KDE. Try to find a window in which the similarity score KDE is roughly linear, such as between 0.025 and 0.12 in the example dataset:
 
 <img src="./Tutorial/2_mess_range.png" width="75%">
+
+Rerun MESS, but this time, specify the minimum and maximum score for the regression (`-rm/--reg_min` and `-rM/--reg_max`, respectively). For example, using the range [0.025, 0.12]:
+
+```bash
+MESS.py -i example_input.tsv -ot output_2.tsv -op output_2.pdf -rm 0.025 -rM 0.12
+```
+
+As can be seen, the best-fit Exponential distribution's PDF now aligns much more nicely with the near-linear segment of the empirical similarity score distribution's KDE:
+
+<img src="./Tutorial/3_mess_better_fit.png" width="75%">
