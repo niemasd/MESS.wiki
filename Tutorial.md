@@ -59,3 +59,34 @@ By default, to compute corrected *q*-values from *p*-values, MESS will use the [
 * **`bonferroni`:** [Bonferroni Correction](https://mathworld.wolfram.com/BonferroniCorrection.html)
 * **`none`:** No Correction (*q*-values are equal to *p*-values)
   * This should only be used if you will be ignoring *q*-values entirely
+
+Note that the selection of multiple hypothesis test correction technique will only impact the *q*-values in the output TSV file: the figure in the output PDF file will not be impacted.
+
+## Figure Aesthetics
+The aesthetics of the figure in the output PDF can be configured via the command line arguments.
+
+### Empirical Similarity Score Distribution Kernel Density Estimate (KDE)
+
+* **`-kc/--kde_color`:** KDE Color
+* **`-kl/--kde_linestyle`:** KDE Linestyle
+* **`-kw/--kde_linewidth`:** KDE Line Width
+
+### Best-Fit Exponential Distribution Probability Density Function (PDF)
+
+* **`-rc/--reg_color`:** Regression Color
+* **`-rl/--reg_linestyle`:** Regression Linestyle
+* **`-rw/--reg_linewidth`:** Regression Line Width
+
+### Figure Labels
+
+* **`-t/--title`:** Figure Title
+* **`-xl/--xlabel`:** X-Axis Label
+* **`-yl/--ylabel`:** Y-Axis Label
+
+### Figure Axes
+
+* **`-xm/--xmin`:** Minimum X
+* **`-xM/--xmax`:** Maximum X
+* **`-ym/--ymin`:** Minimum Y
+* **`-yM/--ymax`:** Maximum Y
+* **`--no_ylog`:** Don't Plot Y-Axis in Log-Scale
