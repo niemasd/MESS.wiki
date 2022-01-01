@@ -17,3 +17,6 @@ We will provide helper scripts to convert from the export formats supported by p
 3. Description of the file format
 
 We will try to add a conversion script accordingly. If you have written your *own* conversion script and would like to contribute, please feel free to share it with us via Pull Request or GitHub Issue (whichever is easiest for you).
+
+# Step 1: Run MESS with Default Settings
+To get an initial idea of how the MESS distribution looks, first run MESS on your dataset using the default settings.
