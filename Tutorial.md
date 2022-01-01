@@ -33,7 +33,7 @@ The output PDF should look something like the following:
 * The solid line is the Probability Density Function (PDF) of the best-fit Exponential distribution
 
 # Step 2: Adjust Best-Fit Exponential
-In its default settings, MESS fits the Exponential distribution PDF on the entirety of the similarity score KDE. However, as can be seen in the example above, outliers skew the best-fit Exponential distribution PDF, whereas we want to fit this theoretical distribution on a close-to-linear segment of the empirical similarity score KDE. Try to find a window in which the similarity score KDE is roughly linear, such as between 0.025 and 0.12 in the example dataset:
+In its default settings, MESS fits the Exponential distribution PDF on the entirety of the similarity score KDE. However, as can be seen in the example above, outliers skew the best-fit Exponential distribution PDF, whereas we want to fit this theoretical distribution on a close-to-linear segment of the empirical similarity score KDE. Try to find a window in which the similarity score KDE is roughly linear, such as between 0.025 and 0.12 (shown in red) in the example dataset:
 
 <img src="./Tutorial/2_mess_range.png" width="75%">
 
