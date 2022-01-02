@@ -13,7 +13,7 @@ Before using MESS, the student responses to your exam need to be formatted in th
 
 We will provide helper scripts to convert from the export formats supported by popular platforms. These scripts can be found in the [`helper_scripts` folder of the MESS GitHub repository](../tree/main/helper_scripts). If you are using a platform exports exam responses in a format that is not easily converted to the format supported by MESS, please feel free to [submit a GitHub Issue](../issues/new) that includes the following information:
 
-1. Name + details about the platform you are using
+1. Name of + details about the platform you are using
 2. Example anonymized file(s) in the format exported by the platform you are using
 3. Description of the file format
 
