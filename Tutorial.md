@@ -1,9 +1,10 @@
 # Step 0: Format the Exam Responses
 Before using MESS, the student responses to your exam need to be formatted in the tab-delimited (TSV) format supported by MESS, which is the following:
 
-| Student        | Correct | Q1 | Q2   | Q3 | ... |
-| -------------- | ------- | -- | ---- | -- | --- |
-| niema@ucsd.edu | Q1,Q3   | A  | blue | 42 | ... |
+| Student        | Correct | Q1  | Q2   | Q3  | ... |
+| -------------- | ------- | --- | ---- | --- | --- |
+| niema@ucsd.edu | Q1,Q3   | A   | blue | 42  | ... |
+| ...            | ...     | ... | ...  | ... | ... |
 
 * The top row is a header row, and each subsequent row corresponds to a single student
 * The leftmost column (labeled "Student" in the example above) should contain a unique student identifier (e.g. email address, student ID, etc.)
