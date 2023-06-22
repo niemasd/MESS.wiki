@@ -56,7 +56,7 @@ Once you have found an appropriate range for the Exponential distribution regres
 ## Number of Significance Tests
 While a MESS score and *p*-value is calculated for every pair of students, performing multiple significance tests will require Multiple Hypothesis Test Correction, and performing *too many* significance tests will reduce statistical power. The MESS scores at the left end of the distribution are not interesting, so including them in the significance tests reduces statistical power without any benefit. As such, MESS will only perform significance tests on the top *k* MESS scores.
 
-By default, MESS will automatically detect a reasonable value of *k*. Specifically, it will search for the smallest MESS score *x* such that the MESS score histogram has a count of 0 at *x*, and it will perform statistical tests on all *k* MESS scores that are greater than *x*. Alternatively, you can provide a value of *k* via `-nt/--num_tests`.
+By default, MESS will automatically detect a reasonable value of *k*. Specifically, it will search for the smallest MESS score *x* > median such that the MESS score histogram has a count of 0 at *x*, and it will perform statistical tests on all *k* MESS scores that are greater than *x*. Alternatively, you can provide a value of *k* via `-nt/--num_tests`, which you will likely want to do if you find that the histogram has gaps earlier than you want to test (which is expected due to the long tail of the Exponential distribution).
 
 ## Method of Multiple Hypothesis Test Correction
 By default, to compute corrected *q*-values from *p*-values, MESS will use the [Benjamini-Hochberg Procedure](https://www.statisticshowto.com/benjamini-hochberg-procedure/). You can adjust this selection via `-c/--correction`:
