@@ -10,15 +10,15 @@ The ESS motivates a simple systematic approach for detecting exam similarity: co
 
 In a hypothetical course with infinite students, assuming that the vast majority of the possible pairs of students did *not* collaborate on an exam, we would expect the distribution of ESSs computed across all pairs of students in the class to fit closely to the null distribution, with pairs of students who *did* collaborate appearing as outliers with larger ESSs than one would expect. As the number of students decreases, the fit would worsen, especially at the ends of the distribution due to reduced sampling. When Kernel Density Estimates (KDEs) of the distributions of Exam Similarity Scores for a given exam are plotted in log-scale, as expected, the ends of the distribution are noisy, but there is a consistent close-to-linear stretch for central values of the ESS distribution. The Probability Density Function (PDF) of an Exponential distribution with rate parameter *λ* and location parameter *μ* is the following:
 
-*f<sub>X</sub>*(*x*) = *λe*<sup>-*λ*(*x*-*μ*)</sup>
+$$f_{X}\left(x\right) = \lambda e^{-\lambda\left(x-\mu\right)}$$
 
-Therefore, the log of the PDF of an Exponential distribution with rate parameter *λ* and location parameter *μ* is the following:
+Therefore, the log of the PDF of an Exponential distribution with rate parameter $\lambda$ and location parameter $\mu$ is the following:
 
-log(*f<sub>X</sub>*(*x*)) = log(*λe*<sup>-*λ*(*x*-*μ*)</sup>) = log(*λ*) - *λ*(*x*-*μ*)
+$$\ln\left(f_{X}\left(x\right)\right) = \ln\left(\lambda e^{-\lambda\left(x-\mu\right)}\right) = \ln\left(\lambda\right)-\lambda\left(x-\mu\right)$$
 
-Thus, given a line *y* = *mx* + *b* regressed from the log of the KDE (log-KDE) of samples from an unknown Exponential distribution, the parameters of the Exponential can be estimated as follows:
+Thus, given a line $y=mx+b$ regressed from the log of the KDE (log-KDE) of samples from an unknown Exponential distribution, the parameters of the Exponential can be estimated as follows:
 
-*λ* = -*m* and *μ* = (log(*λ*)-*b*)/*m*
+$\lambda=-m$ and $\mu=\frac{\ln\left(\lambda\right)-b}{m}$
 
 This motivates a simple approach for computing theoretical *p*-values for ESS values computed from all pairs of students:
 
