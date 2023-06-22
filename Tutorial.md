@@ -56,11 +56,7 @@ Once you have found an appropriate range for the Exponential distribution regres
 ## Number of Significance Tests
 While a MESS score and *p*-value is calculated for every pair of students, performing multiple significance tests will require Multiple Hypothesis Test Correction, and performing *too many* significance tests will reduce statistical power. The MESS scores at the left end of the distribution are not interesting, so including them in the significance tests reduces statistical power without any benefit. As such, MESS will only perform significance tests on the top *k* MESS scores.
 
-By default, MESS will automatically detect a reasonable value of *k*. Specifically, in a class containing *n* students, and thus *n*(*n*-1)/2 pairwise comparisons (and thus MESS scores), if the PDF of the regressed Exponential distribution is *f*(*x*), MESS will calculate the MESS score *x* such that *f*(*x*) = 2/*n*(*n*-1). In other words, it calculates the MESS score corresponding to the PDF value corresponding to a single pairwise comparison. Here is the derivation:
-
-$$f(x)=\lambda e^{-\lambda x}=\frac{2}{n\left(n-1\right)}\rightarrow x=-\frac{\ln\left(2\right)-\ln\left(\lambda n\left(n-1\right)\right)}{\lambda}$$
-
-MESS then performs statistical tests on all *k* MESS scores that are greater than *x*. Alternatively, you can provide a value of *k* via `-nt/--num_tests`.
+By default, MESS will automatically detect a reasonable value of *k*. Specifically, in a class containing *n* students, and thus *n*(*n*-1)/2 pairwise comparisons (and thus MESS scores), if the PDF of the regressed Exponential distribution is *f*(*x*), MESS will calculate the MESS score *x* such that *f*(*x*) = 2/*n*(*n*-1). In other words, it calculates the MESS score corresponding to the PDF value corresponding to a single pairwise comparison. MESS then performs statistical tests on all *k* MESS scores that are greater than *x*. Alternatively, you can provide a value of *k* via `-nt/--num_tests`.
 
 ## Method of Multiple Hypothesis Test Correction
 By default, to compute corrected *q*-values from *p*-values, MESS will use the [Benjamini-Hochberg Procedure](https://www.statisticshowto.com/benjamini-hochberg-procedure/). You can adjust this selection via `-c/--correction`:
