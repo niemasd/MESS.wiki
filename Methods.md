@@ -31,10 +31,5 @@ This motivates a simple approach for computing theoretical *p*-values for ESS va
 
 The statistical test is one-sided: specifically, the *p*-value associated with a given ESS *x* is the probability of observing an ESS greater than or equal to *x* purely by chance. Therefore, the *p*-value for a given ESS *x* is simply the area under the Cumulative Distribution Function (CDF) of Exponential(*λ*,*μ*) for the range *X* ≥ *x*.
 
-# Automatic Selection of Number of Significance Tests
-By default, MESS will automatically detect a reasonable value of *k*. Specifically, in a class containing *n* students, and thus *n*(*n*-1)/2 pairwise comparisons (and thus MESS scores), if the PDF of the regressed Exponential distribution is *f*(*x*), MESS will calculate the MESS score *x* such that *f*(*x*) = 2/*n*(*n*-1). In other words, it calculates the MESS score corresponding to the PDF value corresponding to a single pairwise comparison. MESS then performs statistical tests on all *k* MESS scores that are greater than *x*. Here is the derivation, where *λ* and *μ* are respectively the rate and scale parameters of the regressed Exponential distribution:
-
-$$f(x)=\lambda e^{-\lambda \left(x-\mu\right)}=\frac{2}{n\left(n-1\right)}\rightarrow x=\frac{\ln\left(\frac{\lambda n\left(n-1\right)}{2}\right)}{\lambda}+\mu$$
-
 # Multiple Hypothesis Test Correction
 When we compute a *p*-value for every possible pair of students and check each *p*-value for statistical significance, we are performing multiple simultaneous hypothesis tests. To control the False Discovery Rate (FDR), we can perform a correction (e.g. [Bonferroni](https://mathworld.wolfram.com/BonferroniCorrection.html) or [Benjamini-Hochberg](https://www.statisticshowto.com/benjamini-hochberg-procedure/)) to compute an FDR-controlled adjusted *p*-value, also known as a *q*-value. The resulting *q*-values can be compared against a statistical significance threshold, e.g. *q* ≤ 0.05, to provide an automated similarity detection algorithm.
