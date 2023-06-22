@@ -18,7 +18,9 @@ $$\ln\left(f_{X}\left(x\right)\right) = \ln\left(\lambda e^{-\lambda\left(x-\mu\
 
 Thus, given a line $y=mx+b$ regressed from the log of the KDE (log-KDE) of samples from an unknown Exponential distribution, the parameters of the Exponential can be estimated as follows:
 
-$\lambda=-m$ and $\mu=\frac{\ln\left(\lambda\right)-b}{m}$
+$$\lambda=-m$$
+
+$$\mu=\frac{\ln\left(\lambda\right)-b}{m}$$
 
 This motivates a simple approach for computing theoretical *p*-values for ESS values computed from all pairs of students:
 
