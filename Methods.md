@@ -1,7 +1,7 @@
 # Exam Similarity Score (ESS)
-Let *Q* denote the set of all questions on the exam, and let |*Q*| denote the total number of questions on the exam. Let *w*(*q*) denote the number of students who submitted an incorrect response for a given question *q* ∈ *Q*. For a given pair of students *x* and *y* who submitted the *same* incorrect response for a given question *q* ∈ *Q*, let *d*(*q*,*x*,*y*) denote the number of students who submitted a *different* incorrect response for *q* ∈ *Q*. Let *p*(*q*,*x*,*y*) = *d*(*q*,*x*,*y*) / *w*(*q*) if students *x* and *y* submitted the same incorrect response for question *q* ∈ *Q*, otherwise *p*(*q*,*x*,*y*) = 0 (e.g. if *x* or *y* submitted correct responses, or if *x* and *y* submitted different incorrect responses). We define the Exam Similarity Score (ESS) between students *x* and *y* as follows:
+Let $Q$ denote the set of all questions on the exam, and let $\lvert Q\rvert$ denote the total number of questions on the exam. Let $w\left(q\right)$ denote the number of students who submitted an incorrect response for a given question $q\in Q$. For a given pair of students $x$ and $y$ who submitted the *same* incorrect response for a given question $q\in Q$, let $d\left(q,x,y\right)$ denote the number of students who submitted a *different* incorrect response for $q\in Q$. Let $p\left(q,x,y\right)=\frac{d\left(q,x,y\right)}{w\left(q\right)}$ if students $x$ and $y$ submitted the same incorrect response for question $q\in Q$, otherwise $p\left(q,x,y\right)=0$ (e.g. if $x$ or $y$ submitted correct responses, or if $x$ and $y$ submitted different incorrect responses). We define the Exam Similarity Score (ESS) between students $x$ and $y$ as follows:
 
-*S*(*x*,*y*) = (Σ<sub>*q*∈*Q*</sub> *p*(*q*,*x*,*y*)) / |*Q*|
+$$S\left(x,y\right) = \frac{\sum_{q\in Q}{p\left(q,x,y\right)}}{\lvert Q\rvert}$$
 
 The ESS has a minimum of 0, which implies no identical incorrect responses, and a maximum that approaches 1, which implies identical and unique incorrect responses on all exam questions.
 
@@ -30,9 +30,9 @@ This motivates a simple approach for computing theoretical *p*-values for ESS va
 The statistical test is one-sided: specifically, the *p*-value associated with a given ESS *x* is the probability of observing an ESS greater than or equal to *x* purely by chance. Therefore, the *p*-value for a given ESS *x* is simply the area under the Cumulative Distribution Function (CDF) of Exponential(*λ*,*μ*) for the range *X* ≥ *x*.
 
 # Automatic Selection of Number of Significance Tests
-Here is the derivation:
+By default, MESS will automatically detect a reasonable value of *k*. Specifically, in a class containing *n* students, and thus *n*(*n*-1)/2 pairwise comparisons (and thus MESS scores), if the PDF of the regressed Exponential distribution is *f*(*x*), MESS will calculate the MESS score *x* such that *f*(*x*) = 2/*n*(*n*-1). In other words, it calculates the MESS score corresponding to the PDF value corresponding to a single pairwise comparison. MESS then performs statistical tests on all *k* MESS scores that are greater than *x*. Here is the derivation, where *λ* and *μ* are respectively the rate and scale parameters of the regressed Exponential distribution:
 
-$$f(x)=\lambda e^{-\lambda x}=\frac{2}{n\left(n-1\right)}\rightarrow x=-\frac{\ln\left(2\right)-\ln\left(\lambda n\left(n-1\right)\right)}{\lambda}$$
+$$f(x)=\lambda e^{-\lambda \left(x-\mu\right)}=\frac{2}{n\left(n-1\right)}\rightarrow x=-\frac{\ln\left(2\right)-\ln\left(\lambda n\left(n-1\right)\right)}{\lambda}$$
 
 # Multiple Hypothesis Test Correction
 When we compute a *p*-value for every possible pair of students and check each *p*-value for statistical significance, we are performing multiple simultaneous hypothesis tests. To control the False Discovery Rate (FDR), we can perform a correction (e.g. [Bonferroni](https://mathworld.wolfram.com/BonferroniCorrection.html) or [Benjamini-Hochberg](https://www.statisticshowto.com/benjamini-hochberg-procedure/)) to compute an FDR-controlled adjusted *p*-value, also known as a *q*-value. The resulting *q*-values can be compared against a statistical significance threshold, e.g. *q* ≤ 0.05, to provide an automated similarity detection algorithm.
